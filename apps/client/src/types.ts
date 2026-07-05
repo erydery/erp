@@ -81,6 +81,17 @@ export type DashboardStats = {
     revenue: string;
   }[];
   overdueInvoices: number;
+  insights: {
+    salesTrend: number;
+    bestProduct: {
+      name: string;
+      revenue: string;
+    } | null;
+    bestCustomer: {
+      name: string;
+      orders: string;
+    } | null;
+  };
 };
 
 export type DashboardPeriod = 'today' | 'week' | 'month' | 'year';

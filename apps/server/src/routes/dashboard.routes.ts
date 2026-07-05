@@ -113,6 +113,30 @@ dashboardRouter.get('/stats', async (req, res, next) => {
       .from(invoices)
       .where(eq(invoices.status, 'overdue'));
 
+    // ── Meilleure vente de la période ───────────────────────────────────────────────
+    const [bestProduct] = topResult.rows;
+    
+    // ── Meilleur client de la période ───────────────────────────────────────────────
+    const bestCustomerResult = await db.execute<{
+      customer_id: string; full_name: string; orders: string; revenue: string;
+    }>(sql`
+      SELECT
+        o.customer_id,
+        c.full_name,
+        COUNT(DISTINCT o.id)::text             AS orders,
+        SUM(oi.unit_price * oi.quantity)::text AS revenue
+      FROM orders o
+      INNER JOIN customers c ON c.id = o.customer_id
+      INNER JOIN order_items oi ON oi.order_id = o.id
+      WHERE o.created_at >= ${current}
+      GROUP BY o.customer_id, c.full_name
+      ORDER BY SUM(oi.unit_price * oi.quantity) DESC
+      LIMIT 1
+    `);
+
+    // ── Tendance des ventes (comparaison avec période précédente) ───────────────────
+    const salesTrend = calcTrend(Number(salesCur.total_sales), Number(salesPrev.total_sales));
+
     res.json({
       kpis: {
         totalSales:   { value: Number(salesCur.total_sales),  trend: calcTrend(Number(salesCur.total_sales),  Number(salesPrev.total_sales)) },
@@ -127,6 +151,17 @@ dashboardRouter.get('/stats', async (req, res, next) => {
         revenue:   p.revenue,
       })),
       overdueInvoices: overdueRow.count,
+      insights: {
+        salesTrend: salesTrend < 0 ? Math.abs(salesTrend) : 0,
+        bestProduct: bestProduct ? {
+          name: bestProduct.name,
+          revenue: bestProduct.revenue,
+        } : null,
+        bestCustomer: bestCustomerResult.rows[0] ? {
+          name: bestCustomerResult.rows[0].full_name,
+          orders: bestCustomerResult.rows[0].orders,
+        } : null,
+      },
     });
   } catch (err) {
     next(err);
