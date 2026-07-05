@@ -1,0 +1,17 @@
+{
+  "name": "simi",
+  "private": true,
+  "scripts": {
+    "install:all": "bun install --cwd apps/client && bun install --cwd apps/server",
+    "dev": "concurrently -n client,server -c cyan,green \"bun run --cwd apps/client dev\" \"bun run --cwd apps/server dev\"",
+    "dev:client": "bun run --cwd apps/client dev",
+    "dev:server": "bun run --cwd apps/server dev",
+    "build": "bun run --cwd apps/client build && bun run --cwd apps/server build",
+    "db:generate": "bun run --cwd apps/server db:generate",
+    "db:migrate": "bun run --cwd apps/server db:migrate",
+    "db:studio": "bun run --cwd apps/server db:studio"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
