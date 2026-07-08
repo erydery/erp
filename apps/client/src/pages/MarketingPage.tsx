@@ -1,8 +1,9 @@
 import { useState, useMemo } from 'react';
 import {
   Megaphone, Plus, Send, Users, BarChart2, Mail, MessageSquare,
-  Trash2, Eye, Copy, Clock, Filter, X, CheckCircle2,
+  Trash2, Eye, Copy, Clock, X, CheckCircle2,
 } from 'lucide-react';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 
 type CampaignStatus = 'draft' | 'scheduled' | 'sent' | 'active';
 type CampaignType   = 'email' | 'sms' | 'notification';
@@ -443,7 +444,6 @@ export function MarketingPage() {
         </div>
       </div>
 
-      {/* Modal création / édition */}
       {showForm && (
         <div className="modal modal-open">
           <div className="modal-box max-w-lg">
@@ -453,8 +453,6 @@ export function MarketingPage() {
             <form onSubmit={handleSubmit} className="flex flex-col gap-3">
               <input className="input input-bordered" placeholder="Nom de la campagne *"
                 value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} required />
-
-              {/* Type */}
               <div className="flex gap-2">
                 {(['email', 'sms', 'notification'] as CampaignType[]).map(t => (
                   <label key={t}
@@ -467,26 +465,21 @@ export function MarketingPage() {
                   </label>
                 ))}
               </div>
-
               <input className="input input-bordered" placeholder="Audience estimée (nb contacts)"
                 type="number" min={0} value={form.audience}
                 onChange={e => setForm({ ...form, audience: e.target.value })} />
-
               {form.type === 'email' && (
                 <input className="input input-bordered" placeholder="Objet de l'email *"
                   value={form.subject} onChange={e => setForm({ ...form, subject: e.target.value })}
                   required={form.type === 'email'} />
               )}
-
               <textarea className="textarea textarea-bordered" placeholder="Contenu du message *" rows={5}
                 value={form.body} onChange={e => setForm({ ...form, body: e.target.value })} required />
-
               <div>
                 <p className="text-xs opacity-50 mb-1">Planifier l'envoi (optionnel)</p>
                 <input className="input input-bordered w-full" type="datetime-local"
                   value={form.scheduledAt} onChange={e => setForm({ ...form, scheduledAt: e.target.value })} />
               </div>
-
               <div className="modal-action mt-1">
                 <button type="button" className="btn btn-ghost"
                   onClick={() => { setShowForm(false); setEditing(null); }}>
@@ -501,6 +494,15 @@ export function MarketingPage() {
           <div className="modal-backdrop" onClick={() => { setShowForm(false); setEditing(null); }} />
         </div>
       )}
+
+      <ConfirmDialog
+        open={confirmId !== null}
+        title="Supprimer la campagne"
+        message="Cette action est irréversible. La campagne sera définitivement supprimée."
+        confirmLabel="Supprimer"
+        onConfirm={doDeleteCampaign}
+        onCancel={() => setConfirmId(null)}
+      />
     </div>
   );
 }

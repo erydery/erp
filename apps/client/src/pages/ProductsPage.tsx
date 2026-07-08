@@ -335,71 +335,32 @@ export function ProductsPage() {
               </button>
             </div>
             <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-              <input
-                className="input input-bordered"
-                placeholder="Nom *"
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                required
-              />
-              <textarea
-                className="textarea textarea-bordered"
-                placeholder="Description"
-                value={form.description}
-                onChange={(e) => setForm({ ...form, description: e.target.value })}
-                rows={2}
-              />
+              <input className="input input-bordered" placeholder="Nom *" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+              <textarea className="textarea textarea-bordered" placeholder="Description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={2} />
               <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <input
-                    className="input input-bordered w-full"
-                    placeholder="Prix de vente *"
-                    type="number"
-                    step="0.01"
-                    value={form.price}
-                    onChange={(e) => setForm({ ...form, price: e.target.value })}
-                    required
-                    min={0}
-                  />
-                </div>
-                <div>
-                  <input
-                    className="input input-bordered w-full"
-                    placeholder="Coût d'achat"
-                    type="number"
-                    step="0.01"
-                    value={form.cost}
-                    onChange={(e) => setForm({ ...form, cost: e.target.value })}
-                    min={0}
-                  />
-                </div>
+                <input className="input input-bordered w-full" placeholder="Prix de vente *" type="number" step="0.01" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} required min={0} />
+                <input className="input input-bordered w-full" placeholder="Coût d'achat" type="number" step="0.01" value={form.cost} onChange={(e) => setForm({ ...form, cost: e.target.value })} min={0} />
               </div>
-              {marginPreview && (
-                <p className="text-xs -mt-1.5 pl-1">
-                  Marge estimée : <span className="text-success font-medium">{marginPreview}%</span>
-                </p>
-              )}
-              <input
-                className="input input-bordered"
-                placeholder="Stock"
-                type="number"
-                value={form.stock}
-                onChange={(e) => setForm({ ...form, stock: e.target.value })}
-                min={0}
-              />
+              {marginPreview && (<p className="text-xs -mt-1.5 pl-1">Marge estimée : <span className="text-success font-medium">{marginPreview}%</span></p>)}
+              <input className="input input-bordered" placeholder="Stock" type="number" value={form.stock} onChange={(e) => setForm({ ...form, stock: e.target.value })} min={0} />
               <div className="modal-action mt-2">
-                <button type="button" className="btn btn-ghost" onClick={() => setShowForm(false)}>
-                  Annuler
-                </button>
-                <button type="submit" className="btn btn-primary">
-                  {editing ? 'Mettre à jour' : 'Créer'}
-                </button>
+                <button type="button" className="btn btn-ghost" onClick={() => setShowForm(false)}>Annuler</button>
+                <button type="submit" className="btn btn-primary">{editing ? 'Mettre à jour' : 'Créer'}</button>
               </div>
             </form>
           </div>
           <div className="modal-backdrop" onClick={() => setShowForm(false)} />
         </div>
       )}
+
+      <ConfirmDialog
+        open={confirmId !== null}
+        title="Supprimer le produit"
+        message="Cette action est irréversible. Le produit sera définitivement supprimé."
+        confirmLabel="Supprimer"
+        onConfirm={doDelete}
+        onCancel={() => setConfirmId(null)}
+      />
     </div>
   );
 }

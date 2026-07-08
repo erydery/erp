@@ -381,6 +381,16 @@ export function OrdersPage() {
           </div>
         )}
       </div>
+
+      <ConfirmDialog
+        open={cancelId !== null}
+        title="Annuler la commande"
+        message="Cette action est irréversible. La commande passera au statut Annulée."
+        confirmLabel="Annuler la commande"
+        variant="warning"
+        onConfirm={doCancel}
+        onCancel={() => setCancelId(null)}
+      />
     </div>
   );
 }

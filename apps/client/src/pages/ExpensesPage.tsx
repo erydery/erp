@@ -201,26 +201,20 @@ export function ExpensesPage() {
         </table>
       </div>
 
-      {/* Modal */}
       {showForm && (
         <div className="modal modal-open">
           <div className="modal-box">
             <h3 className="font-bold text-lg mb-4">{editing ? 'Modifier la dépense' : 'Nouvelle dépense'}</h3>
             <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-              <input className="input input-bordered" placeholder="Libellé *" value={form.label}
-                onChange={e => setForm({ ...form, label: e.target.value })} required />
+              <input className="input input-bordered" placeholder="Libellé *" value={form.label} onChange={e => setForm({ ...form, label: e.target.value })} required />
               <div className="grid grid-cols-2 gap-3">
-                <input className="input input-bordered" placeholder="Montant *" type="number" step="0.01" min={0}
-                  value={form.amount} onChange={e => setForm({ ...form, amount: e.target.value })} required />
-                <input className="input input-bordered" type="date" value={form.date}
-                  onChange={e => setForm({ ...form, date: e.target.value })} required />
+                <input className="input input-bordered" placeholder="Montant *" type="number" step="0.01" min={0} value={form.amount} onChange={e => setForm({ ...form, amount: e.target.value })} required />
+                <input className="input input-bordered" type="date" value={form.date} onChange={e => setForm({ ...form, date: e.target.value })} required />
               </div>
-              <select className="select select-bordered" value={form.category}
-                onChange={e => setForm({ ...form, category: e.target.value as ExpenseCategory })}>
+              <select className="select select-bordered" value={form.category} onChange={e => setForm({ ...form, category: e.target.value as ExpenseCategory })}>
                 {CATEGORIES.map(c => <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>)}
               </select>
-              <textarea className="textarea textarea-bordered" placeholder="Description (optionnel)" rows={2}
-                value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} />
+              <textarea className="textarea textarea-bordered" placeholder="Description (optionnel)" rows={2} value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} />
               <div className="modal-action mt-2">
                 <button type="button" className="btn btn-ghost" onClick={() => setShowForm(false)}>Annuler</button>
                 <button type="submit" className="btn btn-primary">{editing ? 'Mettre à jour' : 'Enregistrer'}</button>
@@ -230,6 +224,15 @@ export function ExpensesPage() {
           <div className="modal-backdrop" onClick={() => setShowForm(false)} />
         </div>
       )}
+
+      <ConfirmDialog
+        open={confirmId !== null}
+        title="Supprimer la dépense"
+        message="Cette action est irréversible. La dépense sera définitivement supprimée."
+        confirmLabel="Supprimer"
+        onConfirm={doDelete}
+        onCancel={() => setConfirmId(null)}
+      />
     </div>
   );
 }
