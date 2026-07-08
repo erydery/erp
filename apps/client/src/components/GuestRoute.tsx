@@ -18,7 +18,7 @@ export function GuestRoute({ children }: Props) {
     );
   }
 
-  if (user) return <Navigate to="/" replace />;
+  if (user) return <Navigate to="/app" replace />;
 
   return <>{children}</>;
 }

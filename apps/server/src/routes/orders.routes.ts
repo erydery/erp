@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { eq, desc } from 'drizzle-orm';
+import { eq, desc, inArray } from 'drizzle-orm';
 import { db } from '../db/client.js';
 import { orders, orderItems, products, customers } from '../db/schema.js';
 import { requireAuth } from '../middleware/auth.js';
@@ -59,10 +59,10 @@ ordersRouter.post('/', async (req, res, next) => {
   try {
     const data = createOrderSchema.parse(req.body);
 
-    // Récupérer les produits pour snapshot prix/coût
+    // Récupérer tous les produits du panier en une seule requête
     const productIds = data.items.map(i => i.productId);
     const productRows = await db.select().from(products)
-      .where(eq(products.id, productIds[0])); // simplification — voir note
+      .where(inArray(products.id, productIds));
 
     const productMap = new Map(productRows.map(p => [p.id, p]));
 

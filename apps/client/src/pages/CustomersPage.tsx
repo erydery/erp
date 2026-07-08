@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Search, Plus, Trash2, Pencil } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { customersService } from '../services/customers.service';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 import type { Customer } from '../types';
 
 export function CustomersPage() {
@@ -11,7 +12,7 @@ export function CustomersPage() {
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<Customer | null>(null);
   const [form, setForm] = useState({ fullName: '', email: '', phone: '' });
-
+  const [confirmId, setConfirmId] = useState<string | null>(null);
   async function load() {
     setIsLoading(true);
     try {
@@ -46,13 +47,19 @@ export function CustomersPage() {
   }
 
   async function handleDelete(id: string) {
-    if (!confirm('Supprimer ce client ?')) return;
+    setConfirmId(id);
+  }
+
+  async function doDelete() {
+    if (!confirmId) return;
     try {
-      await customersService.delete(id);
+      await customersService.delete(confirmId);
       toast.success('Client supprimé');
       load();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Erreur');
+    } finally {
+      setConfirmId(null);
     }
   }
 
@@ -138,6 +145,15 @@ export function CustomersPage() {
           <div className="modal-backdrop" onClick={() => setShowForm(false)} />
         </div>
       )}
+
+      <ConfirmDialog
+        open={confirmId !== null}
+        title="Supprimer le client"
+        message="Cette action est irréversible. Le client sera définitivement supprimé."
+        confirmLabel="Supprimer"
+        onConfirm={doDelete}
+        onCancel={() => setConfirmId(null)}
+      />
     </div>
   );
 }

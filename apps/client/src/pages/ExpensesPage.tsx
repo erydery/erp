@@ -8,6 +8,7 @@ import {
   type ExpenseCategory,
   type ExpenseSummary,
 } from '../services/expenses.service';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 
 const CATEGORIES = Object.keys(CATEGORY_LABELS) as ExpenseCategory[];
 
@@ -36,6 +37,7 @@ export function ExpensesPage() {
   const [showForm,  setShowForm]  = useState(false);
   const [editing,   setEditing]   = useState<Expense | null>(null);
   const [form,      setForm]      = useState<Form>(emptyForm());
+  const [confirmId, setConfirmId] = useState<string | null>(null);
   const [filterCat, setFilterCat] = useState<ExpenseCategory | ''>('');
 
   async function load() {
@@ -84,13 +86,19 @@ export function ExpensesPage() {
   }
 
   async function handleDelete(id: string) {
-    if (!confirm('Supprimer cette dépense ?')) return;
+    setConfirmId(id);
+  }
+
+  async function doDelete() {
+    if (!confirmId) return;
     try {
-      await expensesService.delete(id);
+      await expensesService.delete(confirmId);
       toast.success('Dépense supprimée');
       load();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Erreur');
+    } finally {
+      setConfirmId(null);
     }
   }
 

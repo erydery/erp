@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { TrendingUp, TrendingDown, Users, ShoppingCart, Package, AlertTriangle } from 'lucide-react';
 import { statsService, type StatsPeriod, type StatsData } from '../services/stats.service';
+import { SalesEvolutionChart } from '../components/SalesEvolutionChart';
 import type { OrderStatus } from '../types';
-import toast from 'react-hot-toast';
 
 const PERIODS: { label: string; value: StatsPeriod }[] = [
   { label: '7 jours',    value: 'week' },
@@ -43,11 +43,6 @@ export function StatsPage() {
       .catch(err => setError(err instanceof Error ? err.message : 'Erreur'))
       .finally(() => setIsLoading(false));
   }, [period]);
-
-  // Barre de progression simple sans lib de charts
-  const maxRevenue = data
-    ? Math.max(...data.salesByDay.map(d => Number(d.revenue)), 1)
-    : 1;
 
   const totalOrders = data?.ordersByStatus.reduce((s, r) => s + r.count, 0) ?? 0;
 
@@ -96,29 +91,13 @@ export function StatsPage() {
 
       {/* Graphe ventes par jour */}
       <div className="card bg-base-100 shadow-sm p-4">
-        <p className="text-sm font-semibold mb-4">Évolution des ventes</p>
+        <p className="text-sm font-semibold mb-1">Évolution des ventes</p>
         {isLoading ? (
-          <div className="h-32 bg-base-200 rounded animate-pulse" />
-        ) : data?.salesByDay.length === 0 ? (
-          <p className="text-sm opacity-50 text-center py-8">Aucune vente sur la période</p>
+          <div className="h-48 bg-base-200 rounded animate-pulse mt-3" />
+        ) : !data?.salesByDay?.length ? (
+          <p className="text-sm opacity-50 text-center py-12">Aucune vente sur la période</p>
         ) : (
-          <div className="flex items-end gap-1 h-32">
-            {data?.salesByDay.map(d => {
-              const h = Math.max(4, (Number(d.revenue) / maxRevenue) * 100);
-              return (
-                <div key={d.day} className="flex-1 flex flex-col items-center gap-1 group relative">
-                  <div className="absolute bottom-full mb-1 bg-base-300 text-xs px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                    {fmt(d.revenue)} FCFA — {d.orders} cmd
-                  </div>
-                  <div className="w-full bg-primary/80 hover:bg-primary rounded-t transition-colors"
-                    style={{ height: `${h}%` }} />
-                  <p className="text-xs opacity-40 rotate-45 origin-left hidden sm:block">
-                    {new Date(d.day).toLocaleDateString('fr-FR', { month: 'short', day: 'numeric' })}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+          <SalesEvolutionChart data={data.salesByDay} period={period} />
         )}
       </div>
 
