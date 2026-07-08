@@ -1,5 +1,6 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { DashboardLayout } from './layouts/DashboardLayout';
+import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -10,6 +11,8 @@ import { InventoryPage } from './pages/InventoryPage';
 import { ExpensesPage } from './pages/ExpensesPage';
 import { StatsPage } from './pages/StatsPage';
 import { PosPage } from './pages/PosPage';
+import { InboxPage } from './pages/InboxPage';
+import { MarketingPage } from './pages/MarketingPage';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { GuestRoute } from './components/GuestRoute';
 
@@ -22,6 +25,10 @@ const Soon = ({ label }: { label: string }) => (
 
 export const router = createBrowserRouter([
   {
+    path: '/',
+    element: <LandingPage />,
+  },
+  {
     path: '/login',
     element: <GuestRoute><LoginPage /></GuestRoute>,
   },
@@ -30,7 +37,7 @@ export const router = createBrowserRouter([
     element: <GuestRoute><RegisterPage /></GuestRoute>,
   },
   {
-    path: '/',
+    path: '/app',
     element: <ProtectedRoute><DashboardLayout /></ProtectedRoute>,
     children: [
       { index: true,          element: <DashboardPage /> },
@@ -39,8 +46,8 @@ export const router = createBrowserRouter([
       { path: 'orders',       element: <OrdersPage /> },
       { path: 'stats',        element: <StatsPage /> },
       { path: 'pos',          element: <PosPage /> },
-      { path: 'inbox',        element: <Soon label="Boîte de réception" /> },
-      { path: 'marketing',    element: <Soon label="Marketing" /> },
+      { path: 'inbox',        element: <InboxPage /> },
+      { path: 'marketing',    element: <MarketingPage /> },
       { path: 'inventory',    element: <InventoryPage /> },
       { path: 'expenses',     element: <ExpensesPage /> },
     ],

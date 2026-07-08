@@ -4,42 +4,25 @@ import daisyui from 'daisyui';
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
-    extend: {
-      colors: {
-        // Palette Luno-style
-        sidebar: {
-          bg:      '#1a1f2e',
-          hover:   '#252b3b',
-          active:  '#2a3147',
-          border:  '#252b3b',
-          text:    '#a0aec0',
-          label:   '#4a5568',
-        },
-        surface: {
-          DEFAULT: '#1e2433',
-          raised:  '#242a3a',
-          border:  '#2d3548',
-        },
-      },
-    },
+    extend: {},
   },
   plugins: [daisyui],
   daisyui: {
     themes: [
       {
-        luno: {
-          'primary':           '#6366f1',   // indigo-500
+        simi: {
+          'primary':           '#c2602a',
           'primary-content':   '#ffffff',
-          'secondary':         '#8b5cf6',   // violet-500
+          'secondary':         '#d4843e',
           'secondary-content': '#ffffff',
-          'accent':            '#06b6d4',   // cyan-500
-          'accent-content':    '#ffffff',
-          'neutral':           '#1e293b',   // slate-800
-          'neutral-content':   '#94a3b8',
-          'base-100':          '#1e293b',   // cards - slate-800
-          'base-200':          '#0f172a',   // fond principal - slate-900
-          'base-300':          '#1e293b',   // fond profond
-          'base-content':      '#f1f5f9',   // slate-100
+          'accent':            '#e0a050',
+          'accent-content':    '#1a0e06',
+          'neutral':           '#2a1f16',
+          'neutral-content':   '#e8d5c4',
+          'base-100':          '#1e1610',
+          'base-200':          '#160f0a',
+          'base-300':          '#120c07',
+          'base-content':      '#f0e6da',
           'info':              '#3b82f6',
           'info-content':      '#ffffff',
           'success':           '#22c55e',
@@ -51,19 +34,19 @@ export default {
         },
       },
       {
-        lunoLight: {
-          'primary':           '#6366f1',   // indigo-500
+        simiLight: {
+          'primary':           '#c2602a',
           'primary-content':   '#ffffff',
-          'secondary':         '#8b5cf6',   // violet-500
+          'secondary':         '#d4843e',
           'secondary-content': '#ffffff',
-          'accent':            '#06b6d4',   // cyan-500
+          'accent':            '#e0a050',
           'accent-content':    '#ffffff',
-          'neutral':           '#f1f5f9',   // slate-100
-          'neutral-content':   '#475569',
-          'base-100':          '#ffffff',   // cards - white
-          'base-200':          '#f8fafc',   // fond principal - slate-50
-          'base-300':          '#f1f5f9',   // fond profond - slate-100
-          'base-content':      '#1e293b',   // slate-800
+          'neutral':           '#f5ede4',
+          'neutral-content':   '#5c3d22',
+          'base-100':          '#ffffff',
+          'base-200':          '#faf5f0',
+          'base-300':          '#f0e8df',
+          'base-content':      '#2d1f13',
           'info':              '#3b82f6',
           'info-content':      '#ffffff',
           'success':           '#22c55e',
@@ -75,6 +58,11 @@ export default {
         },
       },
     ],
-    defaultTheme: 'luno',
+    defaultTheme: 'simi',
+    darkTheme: 'simi',
+    base: true,
+    styled: true,
+    utils: true,
+    logs: false,
   },
 };

@@ -1,8 +1,9 @@
-import { Outlet } from 'react-router-dom';
-import { Search, Bell, LogOut, Settings, Moon, Sun, Menu } from 'lucide-react';
+import { Outlet, useNavigate } from 'react-router-dom';
+import { Search, Bell, LogOut, Settings, Moon, Sun, Menu, AlertTriangle, Package } from 'lucide-react';
 import { Sidebar } from '../components/Sidebar';
 import { useAuth } from '../hooks/useAuth';
 import { useTheme } from '../context/ThemeContext';
+import { useStockAlerts } from '../hooks/useStockAlerts';
 import { useState } from 'react';
 
 export function DashboardLayout() {
@@ -58,9 +59,9 @@ export function DashboardLayout() {
             <button 
               className="btn btn-ghost btn-sm btn-circle"
               onClick={toggleTheme}
-              title={theme === 'luno' ? 'Passer en mode clair' : 'Passer en mode sombre'}
+              title={theme === 'simi' ? 'Passer en mode clair' : 'Passer en mode sombre'}
             >
-              {theme === 'luno' ? <Sun size={18} /> : <Moon size={18} />}
+              {theme === 'simi' ? <Sun size={18} /> : <Moon size={18} />}
             </button>
             
             {/* Notifications */}
