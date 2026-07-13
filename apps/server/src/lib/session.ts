@@ -41,34 +41,39 @@ type ValidateResult =
 export async function validateSessionToken(token: string): Promise<ValidateResult> {
   const id = hashToken(token);
 
-  const rows = await db
-    .select({ session: sessions, user: users })
-    .from(sessions)
-    .innerJoin(users, eq(sessions.userId, users.id))
-    .where(eq(sessions.id, id))
-    .limit(1);
+  try {
+    const rows = await db
+      .select({ session: sessions, user: users })
+      .from(sessions)
+      .innerJoin(users, eq(sessions.userId, users.id))
+      .where(eq(sessions.id, id))
+      .limit(1);
 
-  if (rows.length === 0) {
+    if (rows.length === 0) {
+      return { session: null, user: null };
+    }
+
+    const { session, user } = rows[0];
+
+    if (Date.now() >= session.expiresAt.getTime()) {
+      await db.delete(sessions).where(eq(sessions.id, id));
+      return { session: null, user: null };
+    }
+
+    let renewed = false;
+    if (session.expiresAt.getTime() - Date.now() < RENEW_THRESHOLD_MS) {
+      const newExpiresAt = new Date(Date.now() + SESSION_TTL_MS);
+      await db.update(sessions).set({ expiresAt: newExpiresAt }).where(eq(sessions.id, id));
+      session.expiresAt = newExpiresAt;
+      renewed = true;
+    }
+
+    const { passwordHash: _passwordHash, ...safeUser } = user;
+    return { session, user: safeUser, renewed };
+  } catch (error) {
+    console.error('Session validation failed:', error);
     return { session: null, user: null };
   }
-
-  const { session, user } = rows[0];
-
-  if (Date.now() >= session.expiresAt.getTime()) {
-    await db.delete(sessions).where(eq(sessions.id, id));
-    return { session: null, user: null };
-  }
-
-  let renewed = false;
-  if (session.expiresAt.getTime() - Date.now() < RENEW_THRESHOLD_MS) {
-    const newExpiresAt = new Date(Date.now() + SESSION_TTL_MS);
-    await db.update(sessions).set({ expiresAt: newExpiresAt }).where(eq(sessions.id, id));
-    session.expiresAt = newExpiresAt;
-    renewed = true;
-  }
-
-  const { passwordHash: _passwordHash, ...safeUser } = user;
-  return { session, user: safeUser, renewed };
 }
 
 export async function invalidateSession(token: string): Promise<void> {

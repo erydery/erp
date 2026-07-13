@@ -1,4 +1,5 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { AuthenticateWithRedirectCallback } from '@clerk/clerk-react';
 import { DashboardLayout } from './layouts/DashboardLayout';
 import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
@@ -24,6 +25,10 @@ const Soon = ({ label }: { label: string }) => (
 );
 
 export const router = createBrowserRouter([
+  {
+    path: '/sso-callback',
+    element: <AuthenticateWithRedirectCallback />,
+  },
   {
     path: '/',
     element: <LandingPage />,

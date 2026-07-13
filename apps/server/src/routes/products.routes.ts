@@ -74,7 +74,31 @@ productsRouter.patch('/:id', async (req, res, next) => {
 // DELETE /api/products/:id
 productsRouter.delete('/:id', async (req, res, next) => {
   try {
+    const [product] = await db.select().from(products)
+      .where(eq(products.id, req.params.id)).limit(1);
+
+    if (!product) {
+      return res.status(404).json({ error: 'Produit introuvable' });
+    }
+
     await db.delete(products).where(eq(products.id, req.params.id));
     res.status(204).end();
-  } catch (err) { next(err); }
+  } catch (err) {
+    const directCode = typeof err === 'object' && err !== null && 'code' in err
+      ? (err as { code?: string }).code
+      : undefined;
+    const causeCode = typeof err === 'object' && err !== null && 'cause' in err
+      && typeof (err as { cause?: unknown }).cause === 'object'
+      && (err as { cause?: { code?: string } }).cause !== null
+      ? (err as { cause?: { code?: string } }).cause?.code
+      : undefined;
+
+    if (directCode === '23503' || causeCode === '23503') {
+      return res.status(409).json({
+        error: 'Impossible de supprimer ce produit car il est déjà utilisé dans des commandes.',
+      });
+    }
+
+    next(err);
+  }
 });

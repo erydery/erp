@@ -25,7 +25,7 @@ export function InsightsCard({ overdueInvoices = 0, insights }: Props) {
       iconColor: 'text-warning',
       title: `Vos ventes ont chuté de ${insights.salesTrend.toFixed(1)}% — vérifiez vos meilleurs produits`,
       action: 'Voir les produits',
-      to: '/products',
+      to: '/app/products',
     } : null,
     
     // Overdue invoices insight
@@ -35,7 +35,7 @@ export function InsightsCard({ overdueInvoices = 0, insights }: Props) {
       iconColor: 'text-error',
       title: `${overdueInvoices} facture${overdueInvoices > 1 ? 's' : ''} en retard nécessite${overdueInvoices > 1 ? 'nt' : ''} votre attention`,
       action: 'Voir les factures',
-      to: '/invoices',
+      to: '/app/invoices',
     } : null,
     
     // Best product insight
@@ -45,7 +45,7 @@ export function InsightsCard({ overdueInvoices = 0, insights }: Props) {
       iconColor: 'text-info',
       title: `Meilleure vente de la période : ${insights.bestProduct.name}`,
       action: 'Voir le produit',
-      to: '/products',
+      to: '/app/products',
     } : null,
     
     // Best customer insight
@@ -55,7 +55,7 @@ export function InsightsCard({ overdueInvoices = 0, insights }: Props) {
       iconColor: 'text-success',
       title: `Meilleur client : ${insights.bestCustomer.name} avec ${insights.bestCustomer.orders} commande${Number(insights.bestCustomer.orders) > 1 ? 's' : ''}`,
       action: 'Voir le client',
-      to: '/clients',
+      to: '/app/clients',
     } : null,
   ].filter(Boolean) as { icon: React.ReactNode; bgColor: string; iconColor: string; title: string; action: string; to: string }[];
 

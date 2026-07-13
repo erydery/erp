@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { useUser } from '@clerk/clerk-react';
 import type { User } from '../services/auth.service';
 
 type Props = {
@@ -10,8 +11,10 @@ type Props = {
 
 export function ProtectedRoute({ children, roles }: Props) {
   const { user, isLoading } = useAuth();
+  const { isLoaded: clerkLoaded } = useUser();
 
-  if (isLoading) {
+  // Attendre que les deux systèmes aient fini de charger
+  if (isLoading || !clerkLoaded) {
     return (
       <div className="flex justify-center items-center h-screen">
         <span className="loading loading-spinner loading-lg" />

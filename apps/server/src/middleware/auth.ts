@@ -21,19 +21,25 @@ export async function attachUser(req: Request, res: Response, next: NextFunction
 
   if (!token) return next();
 
-  const result = await validateSessionToken(token);
+  try {
+    const result = await validateSessionToken(token);
 
-  if (!result.user) {
+    if (!result.user) {
+      clearSessionCookie(res);
+      return next();
+    }
+
+    if (result.renewed) {
+      setSessionCookie(res, token, result.session.expiresAt);
+    }
+
+    req.user = result.user;
+    next();
+  } catch (error) {
+    console.error('Unable to attach user from session:', error);
     clearSessionCookie(res);
-    return next();
+    next();
   }
-
-  if (result.renewed) {
-    setSessionCookie(res, token, result.session.expiresAt);
-  }
-
-  req.user = result.user;
-  next();
 }
 
 /** À utiliser sur les routes qui exigent d'être connecté. */

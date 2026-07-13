@@ -69,7 +69,7 @@ export function Sidebar() {
           </div>
         )}
         {collapsed && (
-          <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-primary-content font-bold text-base shadow-lg mx-auto">
+          <div className="w-10 h-10 rounded-xl p-4 bg-primary flex items-center justify-center text-primary-content font-bold text-base shadow-lg mx-auto">
             S
           </div>
         )}

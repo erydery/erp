@@ -32,10 +32,7 @@ export function DashboardPage() {
           <p className="text-sm font-medium text-base-content/50 mb-1">Dashboard</p>
           <h1 className="text-3xl font-bold text-base-content">Bienvenue, {user?.fullName} !</h1>
         </div>
-        <button className="btn btn-primary gap-2">
-          <Calendar size={18} />
-          <span className="hidden sm:inline">Calendrier</span>
-        </button>
+        
       </div>
 
       {/* Period tabs */}

@@ -119,7 +119,7 @@ export function LandingPage() {
         </div>
 
         {/* Screenshot preview */}
-        <div className="relative z-20 mx-auto w-full max-w-5xl px-5 pb-0 translate-y-12">
+        <div className="relative z-20 mx-auto w-full max-w-6xl px-5 pb-16 mt-8">
           <div className="rounded-2xl p-2.5"
             style={{
               border: '1px solid color-mix(in oklab, white 20%, transparent)',
@@ -129,7 +129,7 @@ export function LandingPage() {
             }}>
             <div className="rounded-xl overflow-hidden"
               style={{ background: 'rgba(0,0,0,0.3)' }}>
-              <img src="/demo.png" alt="Aperçu du dashboard SIMI"
+              <img src="/demo2.PNG" alt="Aperçu du dashboard SIMI"
                 className="w-full h-auto block" />
             </div>
           </div>

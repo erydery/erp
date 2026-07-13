@@ -25,8 +25,22 @@ export function createApp() {
     });
   }
 
+  // Whitelist CORS — accepte le port configuré + 5173/5174 en dev
+  const allowedOrigins = new Set([
+    process.env.CLIENT_URL ?? 'http://localhost:5173',
+    'http://localhost:5173',
+    'http://localhost:5174',
+  ]);
+
   app.use(cors({
-    origin: process.env.CLIENT_URL ?? 'http://localhost:5173',
+    origin: (origin, callback) => {
+      // Autoriser les requêtes sans origin (Postman, curl, SSR)
+      if (!origin || allowedOrigins.has(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error(`CORS bloqué pour l'origine : ${origin}`));
+      }
+    },
     credentials: true,
   }));
   app.use(express.json());

@@ -1,4 +1,3 @@
-import { History, BarChart3, Clock, Calendar, ArrowRightLeft } from 'lucide-react';
 
 export function ProductDetail({ selected, movements, activeTab, setActiveTab, typeConfig }: any) {
   return (
